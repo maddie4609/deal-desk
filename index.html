@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Deal Desk">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Deal Desk — Real Estate Calculator</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#2b3b52;--ink:#f3f6fb;--muted:#a8b5c7;--accent:#5ee0b5;--accent2:#8bb7ff;--bad:#ff8f8f;--gold:#ffd27a;--radius:18px}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#101a2a 0,#0b1220 45%);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom));}
+header{padding:18px 18px 12px;position:sticky;top:0;background:#101a2af2;backdrop-filter:blur(18px);z-index:5;border-bottom:1px solid #26364b}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand small{color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-size:10px;font-weight:800}.brand h1{margin:2px 0 0;font-size:24px;letter-spacing:-.04em}.pill{border:1px solid #36516b;color:var(--accent);border-radius:99px;padding:7px 10px;font-size:11px;font-weight:800}
+main{max-width:760px;margin:auto;padding:16px 14px 30px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 16px}.tab{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:13px;padding:11px 4px;font-size:11px;font-weight:800}.tab.active{background:#1b3540;border-color:#3caa8b;color:var(--accent)}
+h2{font-size:22px;letter-spacing:-.03em;margin:8px 0 4px}.sub{color:var(--muted);font-size:13px;line-height:1.45;margin:0 0 15px}
+.card{background:linear-gradient(145deg,#152237,#111b2b);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:0 10px 26px #0002}
+.card h3{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:#c5d2e3;margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{min-width:0}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}.field input,.field select,.field textarea{width:100%;background:#0b1422;border:1px solid #35475f;border-radius:11px;padding:12px 11px;color:var(--ink);font:inherit;font-size:16px;outline:none;min-width:0}.field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #5ee0b51a}.field .hint{font-size:10px;color:#8293a9;margin-top:4px}
+.rowline{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #26364a;font-size:13px}.rowline:last-child{border:0}.rowline span:first-child{color:var(--muted)}.value{font-weight:750;font-variant-numeric:tabular-nums;text-align:right}
+.results{background:#0b1923;border:1px solid #2c6658;border-radius:15px;padding:14px;margin-top:12px}.results .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:8px}.hero .caption{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.hero strong{font-size:28px;letter-spacing:-.04em;color:var(--accent);font-variant-numeric:tabular-nums}.hero small{font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.btn{border:1px solid #3b5069;background:#1b2a40;color:var(--ink);padding:11px 14px;border-radius:12px;font-weight:750;font-size:13px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#092017}.btn.danger{color:#ffb1b1}.note{font-size:12px;color:var(--muted);line-height:1.5}.saved-item{padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#101b2b}.saved-item button{margin:5px 5px 0 0}.tag{display:inline-block;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #2a3a50;vertical-align:top}th{color:var(--muted)}
+.hidden{display:none!important}.warning{color:var(--gold)}.positive{color:var(--accent)}.negative{color:var(--bad)}
+footer{text-align:center;color:#72839a;font-size:10px;padding:18px}
+@media(max-width:390px){.tab{font-size:10px;padding:10px 2px}.grid2{gap:8px}.card{padding:13px}.hero strong{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div><small>Real estate deal analyzer</small><h1>Deal Desk</h1></div><span class="pill">OFFLINE READY</span></div></header>
+<main>
+<nav class="tabs" aria-label="Calculators">
+<button class="tab active" data-tab="profit">Profit</button><button class="tab" data-tab="rental">Rental</button><button class="tab" data-tab="rehab">Rehab</button><button class="tab" data-tab="wholetail">Wholetail</button>
+</nav>
+<section id="profit" class="screen">
+<h2>Profit calculator</h2><p class="sub">Estimate the spread between your buyer price and the value remaining after closing costs, repairs, and holding costs.</p>
+<div class="card"><h3>Property & costs</h3><div class="grid2">
+<div class="field"><label>ARV / CMV ($)</label><input id="p_arv" type="number" inputmode="decimal" value="0"></div>
+<div class="field"><label>Closing costs (%)</label><input id="p_closePct" type="number" inputmode="decimal" step=".1" value="7"></div>
+<div class="field"><label>Repairs ($)</label><input id="p_repairs" type="number" inputmode="decimal" value="0"></div>
+<div class="field"><label>Holding costs (%)</label><input id="p_holdPct" type="number" inputmode="decimal" step=".1" value="5"></div>
+<div class="field"><label>Contract price to seller ($)</label><input id="p_seller" type="number" inputmode="decimal" value="0"></div>
+<div class="field"><label>Your wholesale fee ($)</label><input id="p_fee" type="number" inputmode="decimal" value="0"></div>
+</div></div>
+<div class="card"><h3>Calculated breakdown</h3><div id="profitRows"></div><div class="results"><div class="hero"><div><div class="caption">Potential profit</div><small>Before any costs not entered above</small></div><strong id="p_profit">$0</strong></div><div class="rowline"><span>Profit as % of ARV / CMV</span><b class="value" id="p_margin">0.0%</b></div><div class="rowline"><span>All-in number (spreadsheet definition)</span><b class="value" id="p_allin">$0</b></div></div></div>
+<div class="note">Spreadsheet logic retained: closing and holding costs are percentages of ARV/CMV. The “all-in” figure includes buyer contract price, holding costs, repairs, and closing costs.</div>
+</section>
+<section id="rental" class="screen hidden">
+<h2>Rental calculator</h2><p class="sub">Quickly check equity after costs and compare monthly rent to total all-in cost.</p>
+<div class="card"><h3>Property & costs</h3><div class="grid2">
+<div class="field"><label>ARV / CMV ($)</label><input id="r_arv" type="number" inputmode="decimal" value="0"></div>
+<div class="field"><label>Closing costs (%)</label><input id="r_closePct" type="number" inputmode="decimal" step=".1" value="1"></div>
+<div class="field"><label>Repairs ($)</label><input id="r_repairs" type="number" inputmode="decimal" value="0"></div>
+<div class="field"><label>Holding costs (%)</label><input id="r_holdPct" type="number" inputmode="decimal" step=".1" value="1"></div>
+<div class="field"><label>Contract price to seller ($)</label><input id="r_seller" type="number" inputmode="decimal" value="0"></div>
+<div class="field"><label>Your wholesale fee ($)</label><input id="r_fee" type="number" inputmode="decimal" value="0"></div>
+<div class="field"><label>Monthly rent ($)</label><input id="r_rent" type="number" inputmode="decimal" value="0"></div>
+</div></div>
+<div class="card"><h3>Rental analysis</h3><div id="rentalRows"></div><div class="results"><div class="hero"><div><div class="caption">Equity</div><small>Value after costs less buyer price</small></div><strong id="r_equity">$0</strong></div><div class="rowline"><span>Equity percentage</span><b class="value" id="r_equityPct">0.0%</b></div><div class="rowline"><span>All-in number</span><b class="value" id="r_allin">$0</b></div><div class="rowline"><span>Monthly rent ÷ all-in</span><b class="value" id="r_rentPct">0.00%</b></div><div class="rowline"><span>Annual gross rent ÷ all-in</span><b class="value" id="r_annualPct">0.00%</b></div></div></div>
+<p class="note">The workbook’s “Rent %” is monthly rent divided by all-in cost. Annual gross rent percentage is also shown as an additional view; neither is a net cap rate because expenses, vacancy, taxes, insurance, and financing are not included.</p>
+</section>
+<section id="rehab" class="screen hidden">
+<h2>Rehab estimator</h2><p class="sub">The workbook has two cost schedules: mid-range and higher-end price points. Enter square footage to calculate each level.</p>
+<div class="card"><h3>House size</h3><div class="grid2"><div class="field"><label>Mid-range house (sq ft)</label><input id="h_midSf" type="number" inputmode="decimal" value="0"></div><div class="field"><label>Higher-end house (sq ft)</label><input id="h_highSf" type="number" inputmode="decimal" value="0"></div></div></div>
+<div class="card"><h3>Mid-range cost schedule</h3><div id="midRehab"></div></div>
+<div class="card"><h3>Higher-end cost schedule</h3><div id="highRehab"></div></div>
+<div class="card"><h3>Big 6 & other reference ranges</h3><table><thead><tr><th>Item</th><th>Workbook reference</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Foundation</td><td>$350–$450 per pier</td><td>Plumbing add-on listed at $5k–$7k</td></tr>
+<tr><td>Roof</td><td>$350–$700 per square, or $3.50–$7.00/sq ft</td><td>Workbook recommends checking roof type and local range</td></tr>
+<tr><td>HVAC</td><td>$5k–$12k</td><td>Confirm whether one or both units, ductwork, and capacity</td></tr>
+<tr><td>Water heater</td><td>$1k–$1.5k</td><td>Local replacement quote needed</td></tr>
+<tr><td>Plumbing</td><td>$5k–$10k</td><td>Workbook range</td></tr>
+<tr><td>Electrical</td><td>$5k–$10k</td><td>Workbook range</td></tr>
+<tr><td>Septic</td><td>$5k–$15k</td><td>Workbook range</td></tr>
+</tbody></table></div>
+<p class="note">These are the workbook’s original per-square-foot assumptions and reference ranges, not contractor quotes or current market pricing.</p>
+</section>
+<section id="wholetail" class="screen hidden">
+<h2>Wholetail calculator</h2><p class="sub">Work backward from current market value (CMV) after the costs and profit you need to leave room for.</p>
+<div class="card"><h3>Deal assumptions</h3><div class="grid2">
+<div class="field"><label>Current market value / CMV ($)</label><input id="w_cmv" type="number" inputmode="decimal" value="0"></div>
+<div class="field"><label>Closing costs (%)</label><input id="w_closePct" type="number" inputmode="decimal" value="10"></div>
+<div class="field"><label>Repairs ($)</label><input id="w_repairs" type="number" inputmode="decimal" value="0"></div>
+<div class="field"><label>Buyer profit required ($)</label><input id="w_buyerProfit" type="number" inputmode="decimal" value="0"></div>
+<div class="field"><label>Wholesale fee ($)</label><input id="w_fee" type="number" inputmode="decimal" value="0"></div>
+</div></div>
+<div class="card"><h3>Offer result</h3><div class="rowline"><span>Closing costs</span><b class="value" id="w_close">$0</b></div><div class="results"><div class="hero"><div><div class="caption">Maximum allowable offer (MAO)</div><small>Maximum contract price to seller</small></div><strong id="w_mao">$0</strong></div><div class="rowline"><span>Buyer price (MAO + wholesale fee)</span><b class="value" id="w_buyerPrice">$0</b></div><div class="rowline"><span>CMV less buyer price</span><b class="value" id="w_spread">$0</b></div></div></div>
+<p class="note">Formula follows the workbook: MAO = CMV − 10% closing costs − repairs − buyer profit − wholesale fee. The closing-cost percentage is editable; it defaults to the workbook’s 10%.</p>
+</section>
+<section class="card" id="dealTools"><h3>Save & manage deals</h3>
+<div class="field"><label>Deal / property label</label><input id="dealName" placeholder="e.g. 123 Main St, Phoenix"></div>
+<div class="actions"><button class="btn primary" id="saveDeal">Save this calculator</button><button class="btn" id="newDeal">Reset all calculators</button><button class="btn" id="exportDeals">Export saved deals</button><button class="btn" id="importBtn">Import backup</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+<div id="savedDeals"><p class="note">Saved deals stay on this iPhone/browser. Export a backup before clearing Safari data or changing phones.</p></div>
+</section>
+<footer>Deal Desk · Built from your Wholetail Calculator workbook · Estimates only</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const ids={
+profit:['p_arv','p_closePct','p_repairs','p_holdPct','p_seller','p_fee'],
+rental:['r_arv','r_closePct','r_repairs','r_holdPct','r_seller','r_fee','r_rent'],
+rehab:['h_midSf','h_highSf'],
+wholetail:['w_cmv','w_closePct','w_repairs','w_buyerProfit','w_fee']
+};
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(Number.isFinite(n)?n:0);
+const pct=(n,d=1)=>(Number.isFinite(n)?n:0).toFixed(d)+'%';
+const num=id=>Math.max(0,Number($(id).value)||0);
+const set=(id,v)=>$(id).textContent=v;
+const row=(label,value)=>`<div class="rowline"><span>${label}</span><b class="value">${value}</b></div>`;
+function calcProfit(){
+ const arv=num('p_arv'), close=arv*num('p_closePct')/100, repairs=num('p_repairs'), hold=arv*num('p_holdPct')/100, seller=num('p_seller'), fee=num('p_fee'), buyer=seller+fee, after=arv-close-repairs-hold, profit=after-buyer, allin=buyer+close+repairs+hold;
+ $('profitRows').innerHTML=row('ARV / CMV',money(arv))+row('Less closing costs',money(close))+row('Value after closing costs',money(arv-close))+row('Less repairs',money(repairs))+row('Less holding costs',money(hold))+row('Contract price to buyer',money(buyer));
+ set('p_profit',money(profit));set('p_margin',pct(arv?profit/arv*100:0));set('p_allin',money(allin));
+}
+function calcRental(){
+ const arv=num('r_arv'), close=arv*num('r_closePct')/100, repairs=num('r_repairs'), hold=arv*num('r_holdPct')/100, seller=num('r_seller'), fee=num('r_fee'), buyer=seller+fee, after=arv-close-repairs-hold, equity=after-buyer, allin=buyer+close+repairs+hold, rent=num('r_rent');
+ $('rentalRows').innerHTML=row('ARV / CMV',money(arv))+row('Less closing costs',money(close))+row('Less repairs',money(repairs))+row('Less holding costs',money(hold))+row('Value after costs',money(after))+row('Contract price to buyer',money(buyer));
+ set('r_equity',money(equity));set('r_equityPct',pct(arv?equity/arv*100:0));set('r_allin',money(allin));set('r_rentPct',pct(allin?rent/allin*100:0,2));set('r_annualPct',pct(allin?rent*12/allin*100:0,2));
+}
+const mid=[['Low rehab (rental almost)',17],['Mid rehab',28],['Full rehab (interior cosmetics)',39],['Add exterior cosmetics',45],['Full rehab + some Big 6',50],['Gut job',68]];
+const high=[['Low rehab (rental almost)',30],['Mid rehab',40],['Full rehab (interior cosmetics)',50],['Add exterior cosmetics',55],['Full rehab + some Big 6',60],['Gut job',73]];
+function rehabTable(target,arr,sf){const size=num(sf);$(target).innerHTML='<table><thead><tr><th>Rehab level</th><th>$/sq ft</th><th>Estimated total</th></tr></thead><tbody>'+arr.map(([name,rate])=>`<tr><td>${name}</td><td>${money(rate)}</td><td><b>${money(size*rate)}</b></td></tr>`).join('')+'</tbody></table>';}
+function calcRehab(){rehabTable('midRehab',mid,'h_midSf');rehabTable('highRehab',high,'h_highSf');}
+function calcWholetail(){const cmv=num('w_cmv'), close=cmv*num('w_closePct')/100, repairs=num('w_repairs'), profit=num('w_buyerProfit'), fee=num('w_fee'), mao=cmv-close-repairs-profit-fee;set('w_close',money(close));set('w_mao',money(mao));set('w_buyerPrice',money(mao+fee));set('w_spread',money(cmv-(mao+fee)));}
+function calcAll(){calcProfit();calcRental();calcRehab();calcWholetail();}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calcAll));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'});}));
+function snapshot(){const data={};Object.values(ids).flat().forEach(id=>data[id]=$(id).value);return data;}
+function apply(data){Object.entries(data||{}).forEach(([id,v])=>{if($(id))$(id).value=v;});calcAll();}
+function getSaved(){try{return JSON.parse(localStorage.getItem('dealDeskSaved')||'[]')}catch{return []}}
+function renderSaved(){const arr=getSaved();$('savedDeals').innerHTML=arr.length?arr.map((d,i)=>`<div class="saved-item"><span class="tag">${d.type||'Deal'}</span><div><b>${escapeHtml(d.name||'Untitled deal')}</b></div><div class="note">${new Date(d.savedAt).toLocaleString()}</div><button class="btn" data-load="${i}">Open</button><button class="btn danger" data-delete="${i}">Delete</button></div>`).join(''):'<p class="note">No saved deals yet.</p>';}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('saveDeal').onclick=()=>{const active=document.querySelector('.tab.active').dataset.tab;const arr=getSaved();arr.unshift({name:$('dealName').value.trim()||'Untitled deal',type:active,savedAt:new Date().toISOString(),data:snapshot()});localStorage.setItem('dealDeskSaved',JSON.stringify(arr));renderSaved();$('dealName').value='';};
+$('savedDeals').addEventListener('click',e=>{const load=e.target.dataset.load,del=e.target.dataset.delete;if(load!==undefined){const d=getSaved()[Number(load)];apply(d.data);document.querySelector(`[data-tab="${d.type}"]`)?.click();$('dealName').value=d.name;}if(del!==undefined){const a=getSaved();a.splice(Number(del),1);localStorage.setItem('dealDeskSaved',JSON.stringify(a));renderSaved();}});
+$('newDeal').onclick=()=>{Object.values(ids).flat().forEach(id=>{const el=$(id);el.value=el.defaultValue;});$('dealName').value='';calcAll();};
+$('exportDeals').onclick=()=>{const blob=new Blob([JSON.stringify({format:'deal-desk-backup-v1',saved:getSaved()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='deal-desk-backup.json';a.click();URL.revokeObjectURL(a.href);};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{try{const obj=JSON.parse(await e.target.files[0].text());if(!Array.isArray(obj.saved))throw Error('Invalid backup');localStorage.setItem('dealDeskSaved',JSON.stringify([...obj.saved,...getSaved()]));renderSaved();alert('Backup imported.');}catch(err){alert('Could not import that backup file.');}};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+calcAll();renderSaved();
+</script>
+</body></html>
